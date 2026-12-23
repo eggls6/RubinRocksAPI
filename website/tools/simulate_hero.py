@@ -113,7 +113,7 @@ def main():
     p.add_argument("--jobs", type=int, default=4)
     p.add_argument("--per-region", type=int, default=5, help="particles per region and job")
     p.add_argument("--keep", type=int, default=1, help="particles per region in the output")
-    p.add_argument("--extra", nargs="*", default=["nu6"], choices=REGIONS, help="regions that get one more")
+    p.add_argument("--extra", nargs="*", default=["nu6", "MMR3to1", "OMB"], choices=REGIONS, help="regions that get one more")
     p.add_argument("--raw", help="also save every track to this .npz file")
     a = p.parse_args()
     with mp.Pool(a.jobs) as pool:
