@@ -127,8 +127,8 @@ def main():
 
 def write(output, names, tracks, keep, every):
     t = tracks[keep]
-    # a in 1e-4 au, e in 1/65534, angles in 1/65534 of a turn; 65535 marks "gone"
-    scale = np.array([1e4, 65534, 65534 / np.pi, 65534 / (2 * np.pi), 65534 / (2 * np.pi)])
+    # a in 1/9000 au (A_MAX then fits in 16 bits), e in 1/65534, angles in 1/65534 of a turn; 65535 marks "gone"
+    scale = np.array([9e3, 65534, 65534 / np.pi, 65534 / (2 * np.pi), 65534 / (2 * np.pi)])
     t[:, :, 3:] %= 2 * np.pi
     packed = np.where(np.isnan(t), 65535, np.round(t * scale)).astype("<u2")
     data = {

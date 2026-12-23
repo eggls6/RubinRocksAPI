@@ -104,7 +104,7 @@ button.copybtn{width:36px!important;height:36px!important;opacity:1!important;ba
 .btn:hover{background:#B1F2EF;border-color:#B1F2EF}
 .btn.quiet{background:#0F1212;color:#fff;border-color:#82898B}
 .btn.quiet:hover{border-color:#fff}
-.phase{position:relative;align-self:end;justify-self:end;margin:0 max(24px,3vw) 8px 0;width:min(320px,40%);aspect-ratio:4/3}
+.phase{position:relative;align-self:end;justify-self:end;margin:0 max(24px,3vw) 8px 0;width:min(320px,40%);aspect-ratio:16/9}
 .phase canvas{width:100%;height:100%;display:block}
 .deck{position:relative;grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:14px max(24px,5vw) 20px}
 .deck button{min-height:44px;border:1px solid #6A6E6E;border-radius:4px;background:#1F2121;color:#fff;padding:0 16px;cursor:pointer;font-size:16px}
@@ -169,7 +169,7 @@ ul.search li p.context{color:var(--soft)!important;margin-left:0!important}ul.se
   .hero{display:flex;flex-direction:column;min-height:0}
   .lede{align-self:auto;padding:30px 24px 0}
   #orbits{position:relative;inset:auto;height:min(92vw,460px);order:1}
-  .phase{order:2;align-self:stretch;width:auto;margin:0 24px;aspect-ratio:16/10}
+  .phase{order:2;align-self:stretch;width:auto;margin:0 24px;aspect-ratio:32/15}
   .deck{order:3;padding-inline:24px}#regions{margin-left:0}
   .cols{grid-template-columns:minmax(0,1fr)}
   .ways a{grid-template-columns:minmax(0,1fr)}
