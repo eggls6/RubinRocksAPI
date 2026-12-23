@@ -1,6 +1,6 @@
 # Bulk requests
 
-Send a whole discovery catalogue in one request, as a CSV file or as JSON.
+Send a catalogue in one request, as a CSV file or as JSON.
 
 | Request | Size | Answer |
 |---|---|---|
