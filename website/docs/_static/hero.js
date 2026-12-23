@@ -68,15 +68,15 @@
       const o = orbit(p, s); if (!o) continue;
       const near = o[0] * (1 - o[1]) < 1.3;
       g.strokeStyle = REGIONS[D.regions[p]][1];
-      for (const [lag, alpha] of [[5, .07], [2.5, .13], [0, near ? .85 : .34]]) {
+      for (const [lag, alpha] of [[.8, .1], [.4, .18], [0, near ? .95 : .55]]) {
         const u = lag ? s - lag >= 0 && orbit(p, s - lag) : o;
         if (!u) continue;
-        g.globalAlpha = alpha; g.lineWidth = lag ? 3 : near ? 1.5 : 1;
+        g.globalAlpha = alpha; g.lineWidth = lag ? 3 : near ? 2.2 : 1.4;
         path(g, basis(u), cx, cy, k);
       }
       // The dot's motion shows direction only; real periods are a few years
       const M = (t / 9e4 / Math.pow(o[0], 1.5) + p * .37) * TAU, [x, y] = basis(o)(anomaly(M % TAU, o[1]));
-      g.globalAlpha = 1; g.fillStyle = g.strokeStyle; g.beginPath(); g.arc(cx + x * k, cy + y * k, near ? 3.2 : 2.2, 0, TAU); g.fill();
+      g.globalAlpha = 1; g.fillStyle = g.strokeStyle; g.beginPath(); g.arc(cx + x * k, cy + y * k, near ? 4.5 : 3.2, 0, TAU); g.fill();
     }
     g.globalAlpha = 1;
     if (wide) {                                  // keep the headline clear of orbit lines

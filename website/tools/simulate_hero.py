@@ -91,14 +91,17 @@ def run(job):
     return names, out
 
 
-def pick(names, tracks, per_region):
-    """Keep the particles that spend longest as NEOs (q < 1.3 au) in each region."""
+def pick(names, tracks, per_region, extra):
+    """Keep the particles that spend longest as NEOs (q < 1.3 au) in each region.
+
+    Regions named in extra get one more particle.
+    """
     q = tracks[:, :, 0] * (1 - tracks[:, :, 1])
     neo = np.nansum(q < 1.3, axis=1)
     keep = []
     for region in REGIONS:
         idx = [n for n, name in enumerate(names) if name.startswith(region + "-") and neo[n] > 0]
-        keep += sorted(idx, key=lambda n: -neo[n])[:per_region]
+        keep += sorted(idx, key=lambda n: -neo[n])[:per_region + extra.count(region)]
     return keep
 
 
@@ -109,7 +112,8 @@ def main():
     p.add_argument("--every", type=float, default=4e3, help="years between stored orbits")
     p.add_argument("--jobs", type=int, default=4)
     p.add_argument("--per-region", type=int, default=5, help="particles per region and job")
-    p.add_argument("--keep", type=int, default=6, help="particles per region in the output")
+    p.add_argument("--keep", type=int, default=1, help="particles per region in the output")
+    p.add_argument("--extra", nargs="*", default=["nu6"], choices=REGIONS, help="regions that get one more")
     p.add_argument("--raw", help="also save every track to this .npz file")
     a = p.parse_args()
     with mp.Pool(a.jobs) as pool:
@@ -118,19 +122,22 @@ def main():
     tracks = np.concatenate([r[1] for r in res])
     if a.raw:
         np.savez_compressed(a.raw, names=names, tracks=tracks)
-    keep = pick(names, tracks, a.keep)
+    write(a.output, names, tracks, pick(names, tracks, a.keep, a.extra), a.every)
+
+
+def write(output, names, tracks, keep, every):
     t = tracks[keep]
     # a in 1e-4 au, e in 1/65534, angles in 1/65534 of a turn; 65535 marks "gone"
     scale = np.array([1e4, 65534, 65534 / np.pi, 65534 / (2 * np.pi), 65534 / (2 * np.pi)])
     t[:, :, 3:] %= 2 * np.pi
     packed = np.where(np.isnan(t), 65535, np.round(t * scale)).astype("<u2")
     data = {
-        "everyYears": a.every,
+        "everyYears": every,
         "steps": int(packed.shape[1]),
         "regions": [names[k].split("-")[0] for k in keep],
         "orbits": base64.b64encode(packed.tobytes()).decode(),
     }
-    with open(a.output, "w") as f:
+    with open(output, "w") as f:
         f.write("/* Written by tools/simulate_hero.py. Do not edit. */\nwindow.RR_ORBITS=")
         json.dump(data, f, separators=(",", ":"))
         f.write(";\n")
