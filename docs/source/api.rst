@@ -642,9 +642,9 @@ The columns ``a``, ``e`` and ``i`` are required, and ``H`` for ``granvik2018`` a
 
 .. code-block:: text
 
-    id,a,e,i,H,siga,sige,sigi,sigH
-    2027 AA,1.5,0.4,10,20.1,0.01,0.005,0.1,0.2
-    2027 AB,2.5,0.6,5,18.3,,,,
+    id,a,e,i,H,siga,sige,sigi,sigH,cov_ae,cov_ai,cov_ei
+    2027 AA,1.5,0.4,10,20.1,0.01,0.005,0.1,0.2,3e-5,2e-4,1e-4
+    2027 AB,2.5,0.6,5,18.3,,,,,,,
 
 **Example Request**
     .. tab-set::

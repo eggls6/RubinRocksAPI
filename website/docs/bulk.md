@@ -25,9 +25,9 @@ Send everything you have in one job. Larger jobs process more objects per second
 Upload a CSV file, which may be gzipped, with one object per row:
 
 ```text
-id,a,e,i,H,siga,sige,sigi,sigH
-2027 AA,1.5,0.4,10,20.1,0.01,0.005,0.1,0.2
-2027 AB,2.5,0.6,5,18.3,,,,
+id,a,e,i,H,siga,sige,sigi,sigH,cov_ae,cov_ai,cov_ei
+2027 AA,1.5,0.4,10,20.1,0.01,0.005,0.1,0.2,3e-5,2e-4,1e-4
+2027 AB,2.5,0.6,5,18.3,,,,,,,
 ```
 
 | Column | Required | Meaning |
@@ -36,7 +36,7 @@ id,a,e,i,H,siga,sige,sigi,sigH
 | `a`, `e`, `i` | yes | [Orbital elements](api.md#orbital-elements) in au and degrees. `q` may replace `a`, and `incl` or `inc` may replace `i` |
 | `H` | for `granvik2018` and `neomod3` | Absolute magnitude. `mpcH` also works |
 | `siga`, `sige`, `sigi`, `sigH` | no | 1-sigma uncertainties. Empty means 0 |
-| `cov_ae`, `cov_ai`, `cov_ei` | no | Covariances between the elements |
+| `cov_ae`, `cov_ai`, `cov_ei` | no | Covariances between a, e and i. Empty means 0 |
 
 Upper and lower case do not matter in column names, and other columns are ignored.
 
@@ -53,7 +53,7 @@ A bulk request takes the same elements as [a single one](api.md#full-covariance)
 
 | Elements | Values | Uncertainties | Covariances |
 |---|---|---|---|
-| Keplerian | `a`, `e`, `i` | `siga`, `sige`, `sigi` | `cov_a_e`, `cov_a_i`, `cov_e_i` |
+| Keplerian | `a`, `e`, `i` | `siga`, `sige`, `sigi` | `cov_ae`, `cov_ai`, `cov_ei` |
 | Cometary | `q`, `e`, `i` | `sigq`, `sige`, `sigi` | `cov_q_e`, `cov_q_i`, `cov_e_i` |
 | Cartesian | `x`, `y`, `z`, `vx`, `vy`, `vz` | `sigx` to `sigvz` | `cov_x_y` to `cov_vy_vz` |
 
@@ -62,7 +62,7 @@ id,q,e,i,H,sigq,sige,sigi,sigH,cov_q_e,cov_q_i,cov_e_i
 2027 AA,0.9,0.4,10,20.1,0.004,0.005,0.1,0.2,-1.8e-5,1e-5,1e-5
 ```
 
-- For cometary elements, leave out `siga` and the `cov_a_` columns. They would select a, e and i instead.
+- For cometary elements, leave out `siga`, `cov_ae` and `cov_ai`. They would select a, e and i instead.
 - If H is correlated with the orbit, add columns such as `cov_q_H`.
 - The MPC table `mpc_orbits`, which Rubin also uses, can be sent as CSV. If it has the column `mpc_orb_jsonb`, the full covariance is read from there. Otherwise the orbit is taken from `q`, `e`, `i` and their uncertainties, without correlations.
 
