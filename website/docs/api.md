@@ -21,11 +21,6 @@ These take `GET` requests about one object. The two covariance endpoints also ta
 
 Keep the slash at the end of each path. Without it the server first answers with a redirect.
 
-:::{admonition} Coming from rubinrocks2?
-:class: note
-Change `rubinrocks2` to `rubinrocks3` in the address. Paths and parameters are the same, but [some answers differ](#changes-from-rubinrocks2).
-:::
-
 ## Common parameters
 
 ### Model

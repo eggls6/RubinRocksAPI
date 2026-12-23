@@ -6,6 +6,10 @@ Its authors are Samuel Cornwall, Siegfried Eggl, Sarah Greenstreet and Dmitrii V
 
 <div class="logos"><img src="../_static/img/uiuc.png" alt="University of Illinois Urbana-Champaign"><img src="../_static/img/uw.png" alt="University of Washington"></div>
 
+## Coming from rubinrocks2?
+
+Change `rubinrocks2` to `rubinrocks3` in the address. Paths and parameters are the same, but [some answers differ](api.md#changes-from-rubinrocks2).
+
 ## Cite the service
 
 If Rubin Rocks was useful in your work, please add this sentence to your acknowledgements:
