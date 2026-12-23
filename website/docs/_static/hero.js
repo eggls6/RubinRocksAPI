@@ -8,7 +8,7 @@
     JFC: ["Jupiter-family comets", "#F57070"],
   };
   const PLANETS = [["Venus", .723, .007, 131.6], ["Earth", 1, .017, 102.9], ["Mars", 1.524, .093, 336.1], ["Jupiter", 5.203, .048, 14.7]];
-  const YEARS_PER_SECOND = 25000, TRAIL = 60, TILT = .62, GONE = 65535, TAU = 2 * Math.PI;
+  const YEARS_PER_SECOND = 5000, TRAIL = 60, TILT = .62, GONE = 65535, TAU = 2 * Math.PI;
   const $ = id => document.getElementById(id);
   const D = window.RR_ORBITS;
   const raw = Uint8Array.from(atob(D.orbits), c => c.charCodeAt(0));
