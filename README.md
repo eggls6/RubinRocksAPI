@@ -1,6 +1,6 @@
 # RubinRocksAPI
 Rubin Rocks API for near-Earth asteroid dynamical histories and evolution models.
-For more information please visit the [Rubin Rocks documentation website](https://rubinrocks.readthedocs.io/). 
+For more information please visit the [Rubin Rocks documentation website](https://eggls6.github.io/RubinRocksAPI/) or the documentation on [Read the Docs](https://rubinrocks.readthedocs.io/).
 
 ## Acknowledgments
 This material is based upon work supported by the National Science Foundation under Grant No. AST 23-07570.

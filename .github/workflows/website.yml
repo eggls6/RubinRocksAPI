@@ -1,0 +1,52 @@
+# Publishes website/ to GitHub Pages. Read the Docs builds docs/ on its own.
+name: Website
+
+on:
+  push:
+    branches: [main]
+    paths: ["website/**", ".github/workflows/website.yml"]
+  pull_request:
+    paths: ["website/**", ".github/workflows/website.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: website/requirements.txt
+      - run: pip install -r requirements.txt
+      # -W turns every warning, such as a broken cross-reference, into a failure
+      - run: sphinx-build -W --keep-going -b dirhtml docs _build/html
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: website/_build/html
+
+  deploy:
+    # Pull requests are built as a check and never published
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

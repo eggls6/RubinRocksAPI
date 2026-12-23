@@ -1,0 +1,54 @@
+{%- extends "basic/layout.html" %}
+{%- set home = pathto('index') %}
+{%- block scripts %}
+{{ super() }}
+<script>try{const t=localStorage.getItem('rr-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script defer src="{{ pathto('_static/theme.js', 1) }}"></script>
+{%- endblock %}
+{%- block htmltitle %}<title>{{ title|striptags|e }}{% if pagename != 'index' %} | Rubin Rocks{% endif %}</title>{% endblock %}
+{%- block relbar1 %}{% endblock %}
+{%- block relbar2 %}{% endblock %}
+{%- block header %}
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="{{ home }}"><img src="{{ pathto('_static/favicon.svg', 1) }}" alt="" width="30" height="30">Rubin Rocks</a>
+  <nav aria-label="Main">
+    <a href="{{ pathto('getting-started') }}">Get started</a>
+    <a href="{{ pathto('api') }}">API</a>
+    <a href="{{ pathto('model') }}">Model</a>
+    <a href="{{ pathto('about') }}">About</a>
+  </nav>
+  <form class="find" action="{{ pathto('search') }}" method="get" role="search">
+    <input id="top-search" type="search" name="q" placeholder="Search the docs" aria-label="Search the docs">
+  </form>
+  <button id="theme" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+</header>
+{%- endblock %}
+{%- block content %}
+<div class="docs">
+  <aside class="side">
+    <details class="menu" open><summary>Pages</summary>
+    <nav aria-label="Pages">{{ toctree(maxdepth=1, collapse=False, includehidden=True, titles_only=True) }}</nav>
+    </details>
+  </aside>
+  <main id="main">
+    <article class="body" role="main">{% block body %}{% endblock %}</article>
+    {%- if prev or next %}
+    <nav class="pager" aria-label="Previous and next page">
+      {% if prev and prev.title|striptags != 'Contents' %}<a href="{{ prev.link|e }}"><small>Previous</small>{{ prev.title }}</a>{% endif %}
+      {% if next %}<a class="next" href="{{ next.link|e }}"><small>Next</small>{{ next.title }}</a>{% endif %}
+    </nav>
+    {%- endif %}
+  </main>
+  <aside class="toc">{% if display_toc %}<nav aria-label="On this page"><p>On this page</p>{{ toc }}</nav>{% endif %}</aside>
+</div>
+{%- endblock %}
+{%- block footer %}
+<footer class="foot">
+  <div>
+    <p><strong>Rubin Rocks</strong> is developed by the <a href="https://apexgroup.web.illinois.edu/">APEX group</a> at the University of Illinois Urbana-Champaign with the <a href="https://dirac.astro.washington.edu/">DiRAC Institute</a> at the University of Washington.</p>
+    <p>Supported by the National Science Foundation under grants AST-2307569 and AST-2307570. <a href="{{ pathto('about') }}#disclaimer">Disclaimer</a></p>
+  </div>
+  <p>&copy; {{ copyright|e }}</p>
+</footer>
+{%- endblock %}

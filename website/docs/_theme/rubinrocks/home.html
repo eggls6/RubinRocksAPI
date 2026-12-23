@@ -1,0 +1,60 @@
+{%- extends "layout.html" %}
+{%- set title = "Rubin Rocks" %}
+{%- block body_tag %}<body class="home">{% endblock %}
+{%- block content %}
+<main id="main">
+<section class="hero" id="hero">
+  <canvas id="orbits" role="img" aria-label="Animation of asteroid orbits changing over 1.5 million years, as they leave the main belt and begin to cross the orbits of Mars, Earth and Venus."></canvas>
+  <div class="lede">
+    <h1>Every near-Earth asteroid came from somewhere</h1>
+    <p>Rubin Rocks is an API that attaches a dynamical history to near-Earth object discoveries. Send an orbit and get the probability that the object came from each of five source regions.</p>
+    <p class="go"><a class="btn" href="{{ pathto('getting-started') }}">Get started</a><a class="btn quiet" href="{{ pathto('api') }}">API reference</a></p>
+  </div>
+  <figure class="phase"><canvas id="phase" role="img" aria-label="The same asteroids plotted by semimajor axis and eccentricity, with the boundary of the near-Earth region."></canvas></figure>
+  <div class="deck">
+    <button id="play" type="button" aria-pressed="true">Pause</button>
+    <input id="time" type="range" min="0" max="1000" value="0" aria-label="Time in the simulation">
+    <output id="clock" for="time"></output>
+    <div id="regions" role="group" aria-label="Source regions shown"></div>
+  </div>
+</section>
+
+<section class="band ask">
+  <div class="cols">
+    <div>
+      <h2>Ask with a designation, get an origin</h2>
+      <p>The API looks up the orbit and its covariance at NASA JPL, samples the uncertainty, and reads the source regions off a model of the near-Earth population.</p>
+      <div class="highlight"><pre>curl "https://apexgroup.web.illinois.edu/rubinrocks2/source_regions_from_id/?designation=2026%20AB1"</pre></div>
+      <p><a href="{{ pathto('getting-started') }}">Walk through this request</a></p>
+    </div>
+    <figure class="bars">
+      <figcaption>Where 2026 AB1 is likely to have come from</figcaption>
+      <dl>
+        <div style="--v:48.6%;--c:var(--nu6)"><dt>ν<sub>6</sub> secular resonance</dt><dd>48.6 ± 0.2 %</dd></div>
+        <div style="--v:45.0%;--c:var(--imc)"><dt>Intermediate Mars crossers</dt><dd>45.0 ± 0.4 %</dd></div>
+        <div style="--v:6.4%;--c:var(--mmr)"><dt>3:1 resonance with Jupiter</dt><dd>6.4 ± 0.2 %</dd></div>
+        <div style="--v:0%;--c:var(--omb)"><dt>Outer main belt</dt><dd>0 %</dd></div>
+        <div style="--v:0%;--c:var(--jfc)"><dt>Jupiter-family comets</dt><dd>0 %</dd></div>
+      </dl>
+      <p>The ± values reflect the orbit's uncertainty only. The model's own uncertainty is not included.</p>
+    </figure>
+  </div>
+</section>
+
+<section class="band ways">
+  <h2>Use whatever you know about the orbit</h2>
+  <ul>
+    <li><a href="{{ pathto('api') }}#by-designation"><b>A designation</b><span>Orbit and covariance come from the JPL Small-Body Database.</span></a></li>
+    <li><a href="{{ pathto('api') }}#by-orbit"><b>An orbit</b><span>Semimajor axis, eccentricity and inclination.</span></a></li>
+    <li><a href="{{ pathto('api') }}#by-orbit-with-uncertainties"><b>An orbit with 1-sigma errors</b><span>Returns means, sigmas and the full covariance.</span></a></li>
+    <li><a href="{{ pathto('api') }}#by-orbit-with-a-covariance-matrix"><b>An orbit with a covariance matrix</b><span>Keeps the correlations between a, e and i.</span></a></li>
+    <li><a href="{{ pathto('api') }}#model-slice"><b>A slice of the model</b><span>Every grid cell at one a, e or i, for your own plots.</span></a></li>
+  </ul>
+</section>
+</main>
+{%- endblock %}
+{%- block scripts %}
+{{ super() }}
+<script defer src="{{ pathto('_static/hero-orbits.js', 1) }}"></script>
+<script defer src="{{ pathto('_static/hero.js', 1) }}"></script>
+{%- endblock %}
