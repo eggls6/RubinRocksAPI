@@ -7,7 +7,7 @@ Send a whole discovery catalogue in one request, as a CSV file or as JSON.
 | [`POST /jobs/`](#run-a-job) | Up to 500,000 objects | A job that runs in the background, to check and download |
 | [`POST /source_regions_batch/`](#small-batches) | Up to 1,000 objects | In the response |
 
-## Choose a job size
+## Expected execution time for bulk requests
 
 Send everything you have in one job. Larger jobs process more objects per second, and jobs run one after another, so splitting a catalogue makes it slower.
 

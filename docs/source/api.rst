@@ -681,7 +681,7 @@ The columns ``a``, ``e`` and ``i`` are required, and ``H`` for ``granvik2018`` a
 
 Results are kept for 7 days. Anyone who has the id of a job can read or delete it, so treat it as private.
 
-**Which job size to use**
+**Expected execution time for bulk requests**
 
 Send everything you have in one job. Larger jobs process more objects per second, and jobs run one after another, so splitting a catalogue makes it slower. For an answer within seconds, send about 10,000 objects at a time.
 
