@@ -181,11 +181,6 @@ params = {"a": 2.5, "e": 0.6, "i": 45, "cov": ",".join(map(str, cov.ravel()))}
 
 ### Full covariance
 
-:::{admonition} Needs version 3.1
-:class: note
-This section and the next need version 3.1 of the API. [`/models/`](https://apexgroup.web.illinois.edu/rubinrocks3/models/) shows the version that is running under `version`. If that field is missing, the service still runs 3.0, which only takes the 3×3 matrix above.
-:::
-
 You can send the covariance matrix as your orbit fit produced it, without converting it to a, e and i first. Name its rows with `labels`, in any order. Three sets of elements work:
 
 | Elements | `labels` must include | Units |
@@ -327,7 +322,7 @@ For `greenstreet2012`, a slice at constant i holds 4,200 cells and is about 1 MB
 
 `GET /models/`
 
-Returns every model with its reference, range, bin width, source regions and columns. From version 3.1 on, `version` gives the version of the API.
+Returns every model with its reference, range, bin width, source regions and columns. `version` gives the version of the API.
 
 ## Errors
 

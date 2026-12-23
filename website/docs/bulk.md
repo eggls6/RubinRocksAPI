@@ -44,11 +44,6 @@ In JSON, put the objects in a list called `objects`, with the same names. An obj
 
 ### Full covariances
 
-:::{admonition} Needs version 3.1
-:class: note
-Check `version` in [`/models/`](https://apexgroup.web.illinois.edu/rubinrocks3/models/) before you use this. If that field is missing, the service still runs 3.0.
-:::
-
 A bulk request takes the same elements as [a single one](api.md#full-covariance). In CSV, each element, uncertainty and covariance has its own column:
 
 | Elements | Values | Uncertainties | Covariances |
