@@ -701,6 +701,4 @@ Send everything you have in one job. Larger jobs process more objects per second
      - 37.3 s
      - 2,684
 
-Each size was timed once on the live service on 23 December 2026, with ``neomod3`` and 100 samples per object. Larger jobs have not been timed there.
-
 For up to 1,000 objects, ``POST /source_regions_batch/`` takes the same input and answers immediately. See `Many objects <https://eggls6.github.io/RubinRocksAPI/bulk/>`_ on the new website for the results format and the limits.

@@ -20,10 +20,6 @@ Send everything you have in one job. Larger jobs process more objects per second
 - **For the shortest total time**, use one job, up to the limit of 500,000 objects.
 - **For an answer within seconds**, for example while discoveries are still arriving, send about 10,000 objects at a time. That takes hardly longer than 1,000.
 
-:::{note}
-Each size was timed once on the live service on 23 December 2026, with `neomod3` and 100 samples per object. Times vary with your connection and with other users' jobs. Jobs above 100,000 objects have not been timed there.
-:::
-
 ## Input file
 
 Upload a CSV file, which may be gzipped, with one object per row:
