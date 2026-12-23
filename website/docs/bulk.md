@@ -46,6 +46,45 @@ Upper and lower case do not matter in column names, and other columns are ignore
 
 In JSON, put the objects in a list called `objects`, with the same names. An object may carry `cov`, a 3×3 matrix, in place of the separate uncertainties of a, e and i.
 
+### Full covariances
+
+:::{admonition} Needs version 3.1
+:class: note
+Check `version` in [`/models/`](https://apexgroup.web.illinois.edu/rubinrocks3/models/) before you use this. If that field is missing, the service still runs 3.0.
+:::
+
+A bulk request takes the same elements as [a single one](api.md#full-covariance). In CSV, each element, uncertainty and covariance has its own column:
+
+| Elements | Values | Uncertainties | Covariances |
+|---|---|---|---|
+| Keplerian | `a`, `e`, `i` | `siga`, `sige`, `sigi` | `cov_a_e`, `cov_a_i`, `cov_e_i` |
+| Cometary | `q`, `e`, `i` | `sigq`, `sige`, `sigi` | `cov_q_e`, `cov_q_i`, `cov_e_i` |
+| Cartesian | `x`, `y`, `z`, `vx`, `vy`, `vz` | `sigx` to `sigvz` | `cov_x_y` to `cov_vy_vz` |
+
+```text
+id,q,e,i,H,sigq,sige,sigi,sigH,cov_q_e,cov_q_i,cov_e_i
+2027 AA,0.9,0.4,10,20.1,0.004,0.005,0.1,0.2,-1.8e-5,1e-5,1e-5
+```
+
+- For cometary elements, leave out `siga` and the `cov_a_` columns. They would select a, e and i instead.
+- If H is correlated with the orbit, add columns such as `cov_q_H`.
+- The MPC table `mpc_orbits`, which Rubin also uses, can be sent as CSV. If it has the column `mpc_orb_jsonb`, the full covariance is read from there. Otherwise the orbit is taken from `q`, `e`, `i` and their uncertainties, without correlations.
+
+In JSON, each object may carry `labels` and `cov`, or be a [JPL or MPC record](api.md#jpl-and-mpc-records), and you can mix these in one request:
+
+```json
+{
+  "model": "neomod3",
+  "objects": [
+    {"id": "2027 AA", "q": 0.9, "e": 0.4, "i": 10, "H": 20.1, "sigH": 0.2,
+     "labels": ["q", "e", "i"], "cov": [1.6e-5, -1.8e-5, 2.5e-5, 1e-5, 1e-5, 1e-2]},
+    {"id": "2027 AB", "a": 2.5, "e": 0.6, "i": 5, "H": 18.3}
+  ]
+}
+```
+
+Above about 50,000 objects, prefer CSV. It uploads much faster than JSON with matrices.
+
 ## Options
 
 Send these as form fields, in the query string, or next to `objects` in the JSON.

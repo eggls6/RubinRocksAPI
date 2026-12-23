@@ -424,6 +424,8 @@ Full covariances for the orbital elements can also be provided.
    :query samples: Number of Monte Carlo samples, 2 to 10,000 (default 100)
    :query seed: Integer. The same seed gives the same numbers
 
+From version 3.1 on, this endpoint also takes ``POST`` with JSON, full covariance matrices in Keplerian (a, e, i), cometary (q, e, i) or Cartesian elements with the rows named by ``labels``, and unchanged orbit records from the JPL Small-Body Database or the Minor Planet Center. The same works for many objects at once. `Full covariance <https://eggls6.github.io/RubinRocksAPI/api/#full-covariance>`_ on the new website has the details and examples. The ``version`` in `/models/ <https://apexgroup.web.illinois.edu/rubinrocks3/models/>`_ shows which version is running. If it is missing, the service still runs 3.0.
+
 **Example Request**
     .. tab-set::
 

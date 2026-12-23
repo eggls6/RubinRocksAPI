@@ -86,7 +86,7 @@ r = requests.get(
 )
 ```
 
-If your orbit fit gives you a covariance matrix, use [`/source_regions_covariance/`](api.md#by-orbit-with-a-covariance-matrix) instead. In most orbit fits a and e are strongly correlated, and separate sigmas lose that.
+If your orbit fit gives you a covariance matrix, use [`/source_regions_covariance/`](api.md#by-orbit-with-a-covariance-matrix) instead. In most orbit fits a and e are strongly correlated, and separate sigmas lose that. From version 3.1 on, the matrix can also be in [cometary or Cartesian elements](api.md#full-covariance), or come as a [JPL or MPC record](api.md#jpl-and-mpc-records).
 
 ## Ask about a whole catalogue
 
