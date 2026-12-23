@@ -51,6 +51,27 @@
 
   const stars = Array.from({ length: 170 }, (_, i) => { const r = n => { const x = Math.sin(i * 127.1 + n * 311.7) * 43758.5453; return x - Math.floor(x); }; return [r(1), r(2), .5 + r(3) * .9, .15 + r(4) * .4]; });
 
+  // Names sit beside their dots. A name keeps its side until something is in the way.
+  const SIDES = [[1, 0], [-1, 0], [1, 1], [-1, 1], [1, -1], [-1, -1], [0, 1], [0, -1]], side = [];
+  function drawNames(g, dots, taken, left, w, h) {
+    const size = w < 600 ? 12 : 14, H = size + 4;
+    g.font = `600 ${size}px 'Source Sans 3',sans-serif`; g.textAlign = "left"; g.lineWidth = 4; g.strokeStyle = "#0F1212"; g.lineJoin = "round";
+    const boxes = taken.concat(dots.map(d => [d.x - 5, d.y - 5, 10, 10]));
+    for (const { p, x, y, color } of dots) {
+      const name = w < 600 ? D.names[p].replace(/^\(\d+\) (?=.)/, "") : D.names[p], W = g.measureText(name).width;
+      const box = n => { const [i, j] = SIDES[n]; return [i > 0 ? x + 9 : i < 0 ? x - 9 - W : x - W / 2, y - H / 2 + j * (i ? 13 : 17), W, H]; };
+      const cost = n => {
+        const [bx, by] = box(n);
+        let c = bx < left || bx + W > w - 4 || by < 4 || by + H > h - 4 ? 1e6 : 0;
+        for (const [ox, oy, ow, oh] of boxes) c += Math.max(0, Math.min(bx + W, ox + ow) - Math.max(bx, ox)) * Math.max(0, Math.min(by + H, oy + oh) - Math.max(by, oy));
+        return c;
+      };
+      if (side[p] === undefined || cost(side[p]) > 0) side[p] = SIDES.map((_, n) => n).reduce((a, b) => cost(b) < cost(a) ? b : a);
+      const b = box(side[p]); boxes.push(b);
+      g.strokeText(name, b[0], b[1] + size); g.fillStyle = color; g.fillText(name, b[0], b[1] + size);
+    }
+  }
+
   function drawOrbits(s) {
     const [g, w, h] = fit($("orbits")), wide = getComputedStyle($("orbits")).position === "absolute";
     g.fillStyle = "#F5F5F5";
@@ -63,6 +84,9 @@
       path(g, at, cx, cy, k, 120);
     }
     g.setLineDash([]); g.lineJoin = "round";
+    const dots = [], left = wide ? w * .4 : 0, panel = [w, h, 0, 0];
+    if (wide) { const a = $("orbits").getBoundingClientRect(), b = $("phase").getBoundingClientRect(); panel.splice(0, 4, b.left - a.left, b.top - a.top, b.width, b.height); }
+    const open = ([x, y]) => x > left + 6 && x < w - 6 && y > 6 && y < h - 6 && !(x > panel[0] - 6 && x < panel[0] + panel[2] + 6 && y > panel[1] - 6 && y < panel[1] + panel[3] + 6);
     for (let p = 0; p < D.regions.length; p++) {
       if (!shown.has(D.regions[p])) continue;
       const o = orbit(p, s); if (!o) continue;
@@ -73,6 +97,9 @@
       // The dot's motion shows direction only; real periods are a few years
       const M = (t / 9e4 / Math.pow(o[0], 1.5) + p * .37) * TAU, [x, y] = basis(o)(anomaly(M % TAU, o[1]));
       g.globalAlpha = 1; g.fillStyle = g.strokeStyle; g.beginPath(); g.arc(cx + x * k, cy + y * k, near ? 4.5 : 3.2, 0, TAU); g.fill();
+      // Name the dot, or another point of the orbit while the dot is out of sight
+      const at = basis(o), spot = [[x, y], ...[Math.PI, 2.2, 4.1, 1.2, 5.1, 0].map(at)].map(v => [cx + v[0] * k, cy + v[1] * k]).find(open);
+      if (spot) dots.push({ p, x: spot[0], y: spot[1], color: g.fillStyle });
     }
     g.globalAlpha = 1;
     if (wide) {                                  // keep the headline clear of orbit lines
@@ -82,11 +109,14 @@
     const sun = g.createRadialGradient(cx, cy, 0, cx, cy, 26); sun.addColorStop(0, "#FFF2C7"); sun.addColorStop(.22, "#FFE266"); sun.addColorStop(1, "#FFE26600");
     g.fillStyle = sun; g.beginPath(); g.arc(cx, cy, 26, 0, TAU); g.fill();
     g.fillStyle = "#F5F5F5"; g.textAlign = "center"; g.lineWidth = 4; g.strokeStyle = "#0F1212";
+    const taken = [[cx - 12, cy - 12, 24, 24], panel];
     for (const [name, a] of PLANETS.slice(1)) {
       const y = cy + a * TILT * k + 5;
       if (y > h - 8) continue;
       g.strokeText(name, cx, y); g.fillText(name, cx, y);
+      const W = g.measureText(name).width; taken.push([cx - W / 2, y - 14, W, 18]);
     }
+    drawNames(g, dots, taken, left + 4, w, h);
   }
 
   function drawPhase(s) {

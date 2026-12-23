@@ -4,7 +4,7 @@
 {%- block content %}
 <main id="main">
 <section class="hero" id="hero">
-  <canvas id="orbits" role="img" aria-label="Animation of asteroid orbits changing over 1.5 million years, as they leave the main belt and begin to cross the orbits of Mars, Earth and Venus."></canvas>
+  <canvas id="orbits" role="img" aria-label="Animation of the orbits of eight real asteroids and comets changing over 1.5 million years, as they leave the main belt and begin to cross the orbits of Mars, Earth and Venus."></canvas>
   <div class="lede">
     <h1>Every near-Earth asteroid came from somewhere</h1>
     <p>Rubin Rocks is an API that attaches a dynamical history to near-Earth object discoveries. Send an orbit and get the probability that the object came from each of five source regions.</p>
@@ -16,6 +16,7 @@
     <input id="time" type="range" min="0" max="1000" value="0" aria-label="Time in the simulation">
     <output id="clock" for="time"></output>
     <div id="regions" role="group" aria-label="Source regions shown"></div>
+    <p class="note">Real objects, starting from their orbits today. Their paths are chaotic, so this shows one possible future for each.</p>
   </div>
 </section>
 

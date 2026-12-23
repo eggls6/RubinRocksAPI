@@ -117,6 +117,7 @@ button.copybtn{width:36px!important;height:36px!important;opacity:1!important;ba
 #regions i{width:20px;height:4px;border-radius:2px;background:var(--c)}
 #regions button[aria-pressed=false]{color:#9DA5A7;background:none}
 #regions button[aria-pressed=false] i{background:#4A4F50}
+.deck .note{flex-basis:100%;margin:0;font-size:15px;color:#B9BFC1}
 .band{padding:clamp(48px,6vw,88px) max(24px,5vw)}
 .band h2{margin:0 0 .5em;font-size:clamp(28px,3vw,40px);color:var(--head)}
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,80px);align-items:center}

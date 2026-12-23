@@ -27,11 +27,11 @@ Read the Docs is separate. It builds `docs/` as set in `.readthedocs.yaml`, and 
 
 | File | Made by |
 |---|---|
-| `docs/_static/hero-orbits.js` | `tools/simulate_hero.py`, an N-body integration for the landing page (about 20 minutes on 4 cores with the options below) |
+| `docs/_static/hero-orbits.js` | `tools/simulate_hero.py`, an N-body integration for the landing page (about 40 minutes on 4 cores) of the real objects listed in `tools/hero-asteroids.json` |
 | `docs/_static/model-map.js` | `tools/make_model_map.py NEOSSat1model.txt docs/_static/model-map.js` |
 
 ```bash
-python tools/simulate_hero.py docs/_static/hero-orbits.js --years 1.5e6 --every 2500 --per-region 4
+python tools/simulate_hero.py docs/_static/hero-orbits.js
 ```
 
 ## Add a page
