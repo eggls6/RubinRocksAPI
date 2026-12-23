@@ -17,7 +17,7 @@ https://apexgroup.web.illinois.edu/rubinrocks3
 | [`/source_regions_slice/`](#model-slice) | a, e, i and the variable to hold | Model grid cells |
 | [`/models/`](#list-the-models) | Nothing | The models, with their ranges and columns |
 
-These take `GET` requests about one object. The two covariance endpoints also take [`POST`](#full-covariance). For a list of objects, see [many objects](bulk.md).
+These take `GET` requests about one object. The two covariance endpoints also take [`POST`](#full-covariance). For a list of objects, see [bulk requests](bulk.md).
 
 Keep the slash at the end of each path. Without it the server first answers with a redirect.
 

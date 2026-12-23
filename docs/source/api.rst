@@ -607,7 +607,7 @@ The response is shortened: the full slice has 4,200 rows.
     ]
 
 
-Process many objects
+Bulk requests
 --------------------
 Upload a CSV file with up to 500,000 objects. It is processed in the background, and you download one row of results per object.
 
@@ -701,4 +701,4 @@ Send everything you have in one job. Larger jobs process more objects per second
      - 37.3 s
      - 2,684
 
-For up to 1,000 objects, ``POST /source_regions_batch/`` takes the same input and answers immediately. See `Many objects <https://eggls6.github.io/RubinRocksAPI/bulk/>`_ on the new website for the results format and the limits.
+For up to 1,000 objects, ``POST /source_regions_batch/`` takes the same input and answers immediately. See `Bulk requests <https://eggls6.github.io/RubinRocksAPI/bulk/>`_ on the new website for the results format and the limits.

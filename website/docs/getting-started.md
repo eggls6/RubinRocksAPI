@@ -90,7 +90,7 @@ If your orbit fit gives you a covariance matrix, use [`/source_regions_covarianc
 
 ## Ask about a whole catalogue
 
-Upload a CSV file with up to 500,000 objects, and download one row of results for each. See [many objects](bulk.md) for the file format, a Python example and which job size to use.
+Upload a CSV file with up to 500,000 objects, and download one row of results for each. See [bulk requests](bulk.md) for the file format, a Python example and which job size to use.
 
 ## Build a request
 

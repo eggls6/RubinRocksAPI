@@ -1,4 +1,4 @@
-# Many objects
+# Bulk requests
 
 Send a whole discovery catalogue in one request, as a CSV file or as JSON.
 
