@@ -1,0 +1,5 @@
+[theme]
+inherit = "basic"
+stylesheets = ["basic.css", "rubinrocks.css"]
+sidebars = []
+pygments_style = { default = "xcode", dark = "github-dark" }
