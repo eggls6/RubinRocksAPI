@@ -50,17 +50,19 @@ Source regions
 `albedo_cat_…`, `collprob`, `MOID` (Granvik)
 : Two albedo-category fractions with their uncertainties, and two more columns as given in the published file. Bulk results leave out these and the `sig_…` columns of the probabilities.
 
-## Explore the default model
+## Explore the models
 
-Pick a source region to see which orbits it feeds in `greenstreet2012`. Dark cells are orbits where most objects came from that source, averaged over all inclinations.
+Choose a model and a source region to see which orbits that region feeds. Dark cells are orbits where most objects came from that source, averaged over all inclinations. Granvik 2018 and NEOMOD3 also depend on the absolute magnitude H: move the slider from bright, large objects to faint, small ones.
 
 <div class="tool" id="explorer">
+<div class="row"><label>Model<select id="m-model"><option value="greenstreet2012">Greenstreet 2012 (default)</option><option value="granvik2018">Granvik 2018</option><option value="neomod3">NEOMOD3</option></select></label><label id="m-h-box" hidden>Absolute magnitude H: <span id="m-h-text"></span><input id="m-h" type="range" step="1"></label></div>
 <div class="pick" role="group" aria-label="Quantity shown"></div>
-<canvas id="map" role="img" aria-label="Map of the model by semimajor axis and eccentricity"></canvas>
+<canvas id="map" role="img" aria-label="Map of the chosen model by semimajor axis and eccentricity"></canvas>
 <p id="read" aria-live="off"></p>
 </div>
 
-<script defer src="../_static/model-map.js"></script>
+The maps are condensed from the published model files. Each value in the Granvik and NEOMOD3 maps covers a slice of 1 mag in H, while the API uses bins of 0.25 mag.
+
 <script defer src="../_static/explorer.js"></script>
 
 ## Grids
