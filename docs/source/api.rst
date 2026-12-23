@@ -679,7 +679,7 @@ The columns ``a``, ``e`` and ``i`` are required, and ``H`` for ``granvik2018`` a
 
                 curl -F file=@discoveries.csv -F model=neomod3 -F samples=100 https://apexgroup.web.illinois.edu/rubinrocks3/jobs/
 
-Results are kept for 7 days. Anyone who has the id of a job can read or delete it, so treat it as private.
+Results are kept for 7 days. Anyone with the job id can read or delete the results.
 
 **Expected execution time for bulk requests**
 

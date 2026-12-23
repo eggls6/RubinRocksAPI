@@ -161,7 +161,7 @@ The answer comes at once, with status 202:
 | `DELETE /jobs/<id>/` | Cancel the job, or delete its results |
 
 :::{important}
-Results are kept for 7 days. Anyone who has the job's id can read or delete it, so treat the id as private.
+Results are kept for 7 days. Anyone with the job id can read or delete the results.
 :::
 
 ## Small batches
