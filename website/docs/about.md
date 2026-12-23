@@ -2,7 +2,7 @@
 
 The [Vera C. Rubin Observatory](https://rubinobservatory.org/) will find near-Earth objects far faster than anyone can integrate their orbits one by one. Rubin Rocks gives each discovery a dynamical history from integrations that have already been run, through an API that a survey pipeline can call.
 
-Its authors are Samuel Cornwall, Siegfried Eggl, Sarah Greenstreet and Dmitrii Vavilov. It is developed by the [APEX group](https://apexgroup.web.illinois.edu/) at the University of Illinois Urbana-Champaign and the [DiRAC Institute](https://dirac.astro.washington.edu/) at the University of Washington. There is also a [web form](https://apexgroup.web.illinois.edu/rubinrocks2/html/rubinrocks2) that plots the results, and an earlier edition of this documentation on [Read the Docs](https://rubinrocks.readthedocs.io/).
+Its authors are Samuel Cornwall, Siegfried Eggl, Sarah Greenstreet and Dmitrii Vavilov. It is developed by the [APEX group](https://apexgroup.web.illinois.edu/) at the University of Illinois Urbana-Champaign and the [DiRAC Institute](https://dirac.astro.washington.edu/) at the University of Washington. There is also a [web form](https://apexgroup.web.illinois.edu/rubinrocks2/html/rubinrocks2) that plots the results, still based on the earlier version of the API, and an earlier edition of this documentation on [Read the Docs](https://rubinrocks.readthedocs.io/).
 
 <div class="logos"><img src="../_static/img/uiuc.png" alt="University of Illinois Urbana-Champaign"><img src="../_static/img/uw.png" alt="University of Washington"></div>
 
@@ -12,7 +12,7 @@ If Rubin Rocks was useful in your work, please add this sentence to your acknowl
 
 > This research made use of Rubin Rocks, a service supported by the National Science Foundation under Grant No. #AST 23-07570.
 
-Please also cite the [model](model.md#reference) that the results come from.
+Please also cite the [model](model.md#references) that your results come from.
 
 ## Acknowledgements
 

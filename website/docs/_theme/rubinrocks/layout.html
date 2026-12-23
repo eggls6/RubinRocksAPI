@@ -15,7 +15,8 @@
   <nav aria-label="Main">
     <a href="{{ pathto('getting-started') }}">Get started</a>
     <a href="{{ pathto('api') }}">API</a>
-    <a href="{{ pathto('model') }}">Model</a>
+    <a href="{{ pathto('bulk') }}">Many objects</a>
+    <a href="{{ pathto('model') }}">Models</a>
     <a href="{{ pathto('about') }}">About</a>
   </nav>
   <form class="find" action="{{ pathto('search') }}" method="get" role="search">
@@ -47,7 +48,7 @@
 <footer class="foot">
   <div>
     <p><strong>Rubin Rocks</strong> is developed by the <a href="https://apexgroup.web.illinois.edu/">APEX group</a> at the University of Illinois Urbana-Champaign with the <a href="https://dirac.astro.washington.edu/">DiRAC Institute</a> at the University of Washington.</p>
-    <p>Supported by the National Science Foundation under grants AST-2307569 and AST-2307570. <a href="{{ pathto('about') }}#disclaimer">Disclaimer</a></p>
+    <p>Supported by the National Science Foundation under grants AST-2307569 and AST-2307570. <a href="{{ '' if pagename == 'about' else pathto('about') }}#disclaimer">Disclaimer</a></p>
   </div>
   <p>&copy; {{ copyright|e }}</p>
 </footer>

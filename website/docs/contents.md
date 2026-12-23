@@ -8,6 +8,7 @@ nosearch: true
 
 getting-started
 api
+bulk
 model
 about
 ```

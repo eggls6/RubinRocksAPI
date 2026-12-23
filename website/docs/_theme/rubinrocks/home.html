@@ -7,7 +7,7 @@
   <canvas id="orbits" role="img" aria-label="Animation of the orbits of eight real asteroids changing over 1.5 million years, as they leave the main belt and begin to cross the orbits of Mars, Earth and Venus."></canvas>
   <div class="lede">
     <h1>Every near-Earth asteroid came from somewhere</h1>
-    <p>Rubin Rocks is an API that attaches a dynamical history to near-Earth object discoveries. Send an orbit and get the probability that the object came from each of five source regions.</p>
+    <p>Rubin Rocks is an API that attaches a dynamical history to near-Earth object discoveries. Send one orbit or a whole catalogue, choose one of three population models, and get the probability that each object came from each source region.</p>
     <p class="go"><a class="btn" href="{{ pathto('getting-started') }}">Get started</a><a class="btn quiet" href="{{ pathto('api') }}">API reference</a></p>
   </div>
   <figure class="phase"><canvas id="phase" role="img" aria-label="The same asteroids plotted by semimajor axis and eccentricity, with the boundary of the near-Earth region."></canvas></figure>
@@ -25,7 +25,7 @@
     <div>
       <h2>Ask with a designation, get an origin</h2>
       <p>The API looks up the orbit and its covariance at NASA JPL, samples the uncertainty, and reads the source regions off a model of the near-Earth population.</p>
-      <div class="highlight"><pre>curl "https://apexgroup.web.illinois.edu/rubinrocks2/source_regions_from_id/?designation=2026%20AB1"</pre></div>
+      <div class="highlight"><pre>curl "https://apexgroup.web.illinois.edu/rubinrocks3/source_regions_from_id/?designation=2026%20AB1"</pre></div>
       <p><a href="{{ pathto('getting-started') }}">Walk through this request</a></p>
     </div>
     <figure class="bars">
@@ -37,7 +37,7 @@
         <div style="--v:0%;--c:var(--omb)"><dt>Outer main belt</dt><dd>0 %</dd></div>
         <div style="--v:0%;--c:var(--jfc)"><dt>Jupiter-family comets</dt><dd>0 %</dd></div>
       </dl>
-      <p>The ± values reflect the orbit's uncertainty only. The model's own uncertainty is not included.</p>
+      <p>The ± values reflect the orbit's uncertainty only. The model's own uncertainty is not included. Model: Greenstreet et al. (2012).</p>
     </figure>
   </div>
 </section>
@@ -49,6 +49,7 @@
     <li><a href="{{ pathto('api') }}#by-orbit"><b>An orbit</b><span>Semimajor axis, eccentricity and inclination.</span></a></li>
     <li><a href="{{ pathto('api') }}#by-orbit-with-uncertainties"><b>An orbit with 1-sigma errors</b><span>Returns means, sigmas and the full covariance.</span></a></li>
     <li><a href="{{ pathto('api') }}#by-orbit-with-a-covariance-matrix"><b>An orbit with a covariance matrix</b><span>Keeps the correlations between a, e and i.</span></a></li>
+    <li><a href="{{ pathto('bulk') }}"><b>A whole catalogue</b><span>Up to 500,000 objects in one file, processed in the background.</span></a></li>
     <li><a href="{{ pathto('api') }}#model-slice"><b>A slice of the model</b><span>Every grid cell at one a, e or i, for your own plots.</span></a></li>
   </ul>
 </section>

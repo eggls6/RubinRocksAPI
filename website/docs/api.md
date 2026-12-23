@@ -1,9 +1,9 @@
 # API reference
 
-All endpoints answer `GET` requests below this address:
+The API answers below this address:
 
 ```text
-https://apexgroup.web.illinois.edu/rubinrocks2
+https://apexgroup.web.illinois.edu/rubinrocks3
 ```
 
 | Endpoint | Input | Returns |
@@ -15,38 +15,70 @@ https://apexgroup.web.illinois.edu/rubinrocks2
 | [`/source_regions_covariance/`](#by-orbit-with-a-covariance-matrix) | a, e, i and a 3×3 covariance | Means, sigmas and covariance |
 | [`/source_regions_covariance_table/`](#individual-samples) | a, e, i and a 3×3 covariance | Every Monte Carlo sample |
 | [`/source_regions_slice/`](#model-slice) | a, e, i and the variable to hold | Model grid cells |
+| [`/models/`](#list-the-models) | Nothing | The models, with their ranges and columns |
+
+These take `GET` requests about one object. For a list of objects, see [many objects](bulk.md).
 
 Keep the slash at the end of each path. Without it the server first answers with a redirect.
 
-## Orbital elements
+:::{admonition} Coming from rubinrocks2?
+:class: note
+Change `rubinrocks2` to `rubinrocks3` in the address. Paths and parameters are the same, but [some answers differ](#changes-from-rubinrocks2).
+:::
 
-These parameters mean the same in every endpoint that takes an orbit.
+## Common parameters
 
-| Parameter | Meaning | Unit | Model covers |
+### Model
+
+Every endpoint about an orbit takes `model`:
+
+| `model` | Also accepted | Needs H |
+|---|---|---|
+| `greenstreet2012` (default) | `greenstreet`, `neossat1`, `2` | no |
+| `granvik2018` | `granvik`, `1` | yes |
+| `neomod3` | `neomod`, `nesvorny2024`, `0` | yes |
+
+[Choose a model](model.md#choose-a-model) says what each one covers and which source regions it has.
+
+### Orbital elements
+
+| Parameter | Meaning | Unit | Allowed |
 |---|---|---|---|
-| `a` | Semimajor axis | au | 0 to 4.2 |
-| `e` | Eccentricity | none | 0 to 1 |
+| `a` | Semimajor axis | au | Above 0 |
+| `e` | Eccentricity | none | 0 up to, but not including, 1 |
 | `i` | Inclination | degrees | 0 to 180 |
+| `H` | Absolute magnitude, required for `granvik2018` and `neomod3` and ignored otherwise | mag | Any. Outside the model's range, the nearest H bin is used |
+
+### Sampling
+
+The endpoints that carry uncertainties through the model also take these. All are optional.
+
+| Parameter | Default | Meaning |
+|---|---|---|
+| `samples` | 100 | Number of Monte Carlo draws, 2 to 10,000 |
+| `seed` | random | Whole number. The same seed gives the same numbers |
+| `sigH` | 0 | 1-sigma uncertainty of H, independent of a, e and i |
 
 ## By designation
 
 `GET /source_regions_from_id/`
 
-Looks up the orbit and covariance in the [JPL Small-Body Database](https://ssd-api.jpl.nasa.gov/doc/sbdb.html), converts the covariance to a, e and i, and samples it.
+Looks up the orbit and covariance in the [JPL Small-Body Database](https://ssd-api.jpl.nasa.gov/doc/sbdb.html), converts the covariance to a, e and i, and samples it. H and its uncertainty come from the same database. If it has no covariance for the object, the 1-sigma uncertainties of the elements are used.
 
 | Parameter | Required | Default | Meaning |
 |---|---|---|---|
 | `designation` | yes | | Any name or designation that the JPL database resolves to one object, such as `2026 AB1` or `Apophis` |
-| `samples` | no | 100 | Number of Monte Carlo draws |
+| `model`, `samples`, `seed` | no | | [Common parameters](#common-parameters) |
 
 ```bash
-curl "https://apexgroup.web.illinois.edu/rubinrocks2/source_regions_from_id/?designation=2026%20AB1"
+curl "https://apexgroup.web.illinois.edu/rubinrocks3/source_regions_from_id/?designation=2026%20AB1"
 ```
 
 The response has the [statistics](#statistics-response) under `data`, and two more objects passed on from JPL: `object` (designation, SPK-ID, orbit class) and `orbit` (elements, covariance, observation arc, solution date). Shortened:
 
 ```json
 {
+  "model": "greenstreet2012",
   "author": "Rubin Rocks",
   "object": {
     "des": "2026 AB1",
@@ -58,15 +90,16 @@ The response has the [statistics](#statistics-response) under `data`, and two mo
   },
   "data": {
     "mean": {
-      "a": 1.31, "e": 0.25, "i": 22.56,
-      "nu6": 0.4860651667,
-      "MMR3to1": 0.0635165391,
-      "IMC": 0.4504156954,
+      "a": 1.3058642775, "e": 0.2541371796, "i": 22.5579859223,
+      "nu6": 0.4859441392,
+      "MMR3to1": 0.0634266646,
+      "IMC": 0.4506265972,
       "OMB": 0.0,
       "JFC": 0.0,
-      "residence_time": 2.92106e-05,
-      "cumulative_residence_time": 0.1667358599
-    }
+      "residence_time": 2.92311e-05,
+      "cumulative_residence_time": 0.166801766
+    },
+    "coverage": 1.0
   }
 }
 ```
@@ -75,14 +108,15 @@ The response has the [statistics](#statistics-response) under `data`, and two mo
 
 `GET /source_regions/`
 
-Interpolates the model at one orbit, without uncertainties. `a`, `e` and `i` are required.
+Interpolates the model at one orbit, without uncertainties. `a`, `e` and `i` are required, and so is `H` for `granvik2018` and `neomod3`.
 
 ```bash
-curl "https://apexgroup.web.illinois.edu/rubinrocks2/source_regions/?a=2.5&e=0.6&i=45"
+curl "https://apexgroup.web.illinois.edu/rubinrocks3/source_regions/?a=2.5&e=0.6&i=45"
 ```
 
 ```json
 {
+  "model": "greenstreet2012",
   "author": "Rubin Rocks",
   "data": {
     "values": {
@@ -100,7 +134,13 @@ curl "https://apexgroup.web.illinois.edu/rubinrocks2/source_regions/?a=2.5&e=0.6
 }
 ```
 
-The values are under `data.values` here, and under `data.mean` in the endpoints that sample. The echoed `a`, `e` and `i` are rounded to two decimals. The calculation uses what you sent.
+The values are under `data.values` here, and under `data.mean` in the endpoints that sample. The echoed elements are rounded to four decimals. The calculation uses what you sent.
+
+The same kind of request to NEOMOD3:
+
+```bash
+curl "https://apexgroup.web.illinois.edu/rubinrocks3/source_regions/?a=1.5&e=0.4&i=10&H=20.1&model=neomod3"
+```
 
 ## By orbit with uncertainties
 
@@ -114,10 +154,10 @@ Draws orbits from independent normal distributions around `a`, `e` and `i`, and 
 | `siga` | yes | | 1-sigma uncertainty of a, in au |
 | `sige` | yes | | 1-sigma uncertainty of e |
 | `sigi` | yes | | 1-sigma uncertainty of i, in degrees |
-| `samples` | no | 100 | Number of Monte Carlo draws |
+| `model`, `samples`, `seed` | no | | [Common parameters](#common-parameters) |
 
 ```bash
-curl "https://apexgroup.web.illinois.edu/rubinrocks2/source_regions_sigma/?a=2.5&e=0.6&i=45&siga=0.1&sige=0.1&sigi=2"
+curl "https://apexgroup.web.illinois.edu/rubinrocks3/source_regions_sigma/?a=2.5&e=0.6&i=45&siga=0.1&sige=0.1&sigi=2"
 ```
 
 See [statistics response](#statistics-response) for the result.
@@ -132,10 +172,10 @@ The same calculation, with correlations between the elements.
 |---|---|---|---|
 | `a`, `e`, `i` | yes | | [Orbital elements](#orbital-elements) |
 | `cov` | yes | | Nine comma-separated numbers: the 3×3 covariance of (a, e, i), row by row, in au and degrees |
-| `samples` | no | 100 | Number of Monte Carlo draws |
+| `model`, `samples`, `seed` | no | | [Common parameters](#common-parameters) |
 
 ```bash
-curl "https://apexgroup.web.illinois.edu/rubinrocks2/source_regions_covariance/?a=2.5&e=0.6&i=45&cov=1e-4,2e-5,0,2e-5,3e-4,1e-5,0,1e-5,2e-4"
+curl "https://apexgroup.web.illinois.edu/rubinrocks3/source_regions_covariance/?a=2.5&e=0.6&i=45&cov=1e-4,2e-5,0,2e-5,3e-4,1e-5,0,1e-5,2e-4"
 ```
 
 From a NumPy array:
@@ -154,18 +194,19 @@ params = {"a": 2.5, "e": 0.6, "i": 45, "cov": ",".join(map(str, cov.ravel()))}
 | `sigma` | Standard deviation of each quantity |
 | `units` | Unit of each quantity, empty when it has none |
 | `cov.labels` | Order of the rows and columns in `cov.values` |
-| `cov.values` | 10×10 covariance matrix of the three elements and the seven model quantities |
+| `cov.values` | Covariance matrix of the elements and the model quantities |
+| `coverage` | Fraction of the draws that fell where the model has data. The statistics use only those |
 
 The two endpoints that take an orbit also return `input`, with your orbit and the covariance that was sampled. [Output quantities](model.md#output-quantities) explains what each quantity means.
 
-Draws are not seeded, so repeated requests differ slightly. A draw that falls outside the model is moved to the edge of the grid.
+Repeated requests differ slightly unless you set `seed`.
 
 ## Individual samples
 
 `GET /source_regions_sigma_table/`
 `GET /source_regions_covariance_table/`
 
-These take the same parameters as the endpoints without `_table` and return every draw instead of the statistics, for histograms or your own analysis.
+These take the same parameters as the endpoints without `_table` and return the draws instead of the statistics, for histograms or your own analysis. Draws that fall where the model has no data are left out, so there can be fewer than `samples`.
 
 | Parameter | Required | Default | Meaning |
 |---|---|---|---|
@@ -176,7 +217,7 @@ import pandas as pd
 import requests
 
 r = requests.get(
-    "https://apexgroup.web.illinois.edu/rubinrocks2/source_regions_sigma_table/",
+    "https://apexgroup.web.illinois.edu/rubinrocks3/source_regions_sigma_table/",
     params={"a": 2.5, "e": 0.6, "i": 45, "siga": 0.1, "sige": 0.1, "sigi": 2,
             "samples": 500, "output": "records"},
     timeout=60,
@@ -188,32 +229,45 @@ draws = pd.DataFrame(r.json())
 
 `GET /source_regions_slice/`
 
-Returns every model grid cell that shares one value of a, e or i.
+Returns every model grid cell that shares one value of a, e or i. For `granvik2018` and `neomod3`, the cells are also at the H nearest to yours.
 
 | Parameter | Required | Default | Meaning |
 |---|---|---|---|
-| `a`, `e`, `i` | yes | | [Orbital elements](#orbital-elements). Only the one named in `slicevariable` selects the slice, but all three must be present |
+| `a`, `e`, `i` | yes | | [Orbital elements](#orbital-elements), and `H` where the model needs it. Only the one named in `slicevariable` selects the slice, but all three must be present |
 | `slicevariable` | no | `i` | Element to hold constant: `a`, `e` or `i`. The nearest grid value is used |
 | `output` | no | `table` | JSON layout, as for [individual samples](#individual-samples) |
 
 This request returns all cells at i = 25°, whatever `a` and `e` are:
 
 ```bash
-curl "https://apexgroup.web.illinois.edu/rubinrocks2/source_regions_slice/?a=1.5&e=0.5&i=25&slicevariable=i&output=records"
+curl "https://apexgroup.web.illinois.edu/rubinrocks3/source_regions_slice/?a=1.5&e=0.5&i=25&slicevariable=i&output=records"
 ```
 
-A slice at constant i holds 4,200 cells and is about 1 MB. The columns `an`, `en` and `in` are the elements scaled for the nearest-neighbour search. You can ignore them.
+For `greenstreet2012`, a slice at constant i holds 4,200 cells and is about 1 MB. Its columns `an`, `en` and `in` are the elements scaled for the nearest-neighbour search. You can ignore them.
+
+## List the models
+
+`GET /models/`
+
+Returns every model with its reference, range, bin width, source regions and columns.
 
 ## Errors
 
-Errors come back as short HTML text, not JSON, so check the status code before you parse the body.
+Errors are JSON:
+
+```json
+{"error": {"code": 400, "name": "Bad Request", "message": "parameter 'H' is required for neomod3"}}
+```
 
 | Status | Cause |
 |---|---|
-| 400 | A required parameter is missing or is not a number, `cov` does not have nine values, or `slicevariable` is not `a`, `e` or `i` |
-| 404 | No such endpoint |
-| 429 | Too many requests |
-| 500 | The JPL database does not resolve the designation to one object, or has no covariance for it. Also a negative sigma, a `samples` value that is not a whole number, or an unknown `output` |
+| 400 | A parameter or file is missing or invalid |
+| 404 | No such endpoint, object or job, or a designation that JPL does not list or that matches several objects. Also an orbit where `granvik2018` or `neomod3` has no data |
+| 409 | Job results requested before the job is done |
+| 413 | Too many objects or draws, or the upload is too large |
+| 422 | The JPL database has no elliptical orbit, or no H, for the object |
+| 429 | Too many requests, or too many unfinished jobs |
+| 502 | The JPL database did not answer |
 
 ### Rate limits
 
@@ -221,4 +275,23 @@ Each client address may send 100 requests per second and 2,000 per minute.
 
 ### Orbits the model does not cover
 
-An orbit outside the grid does not raise an error. The API takes the nearest cells at the edge of the model, which often hold no objects, and then all five probabilities are 0. Comet 1P/Halley, with a = 17.9 au, is an example. Close to the edge of the populated region, some of the eight cells are empty and the probabilities add up to less than 1. Check that a is below 4.2 au, and divide by the sum if you need probabilities that add up to 1.
+Where a model holds no objects, `granvik2018` and `neomod3` answer with status 404. `greenstreet2012` answers with status 200 and all five probabilities at 0, as it always has. Comet 1P/Halley, with a = 17.9 au, is an example. In a [bulk request](bulk.md#results), such an object gets the status `no_model_data`, whatever the model.
+
+An H outside a model's range is not an error. The nearest H bin is used.
+
+## Use from a web page
+
+Any web page may call the API from the browser, because its responses allow requests from other sites (CORS).
+
+## Changes from rubinrocks2
+
+The earlier version at `https://apexgroup.web.illinois.edu/rubinrocks2` still runs, but it is due to be retired. No date is set. Its endpoints are all in rubinrocks3, with the same paths and parameters. What differs:
+
+- **Probabilities add up to 1.** Near empty cells of the Greenstreet model, the old values added up to less. In a synthetic population of 300,000 near-Earth objects, this changes about 10% of them.
+- **Empty draws are left out.** Monte Carlo draws that fall where the model has no data no longer count in the statistics, and are missing from the `_table` responses. `coverage` gives the fraction that remains.
+- **Errors are JSON.** Bad input that gave status 500 now gives 400 or 404.
+- **`samples` has a limit** of 10,000.
+- **More digits.** `/source_regions/` echoes the elements with four decimals instead of two.
+- **New fields.** Responses gain `model`, and those with statistics gain `coverage`.
+
+New in rubinrocks3 are the [choice of model](model.md#choose-a-model), [bulk requests](bulk.md), `seed`, and calls from web pages.
