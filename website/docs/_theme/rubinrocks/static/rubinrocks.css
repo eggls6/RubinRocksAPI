@@ -179,4 +179,4 @@ ul.search li p.context{color:var(--soft)!important;margin-left:0!important}ul.se
   .cols{grid-template-columns:minmax(0,1fr)}
   .ways a{grid-template-columns:minmax(0,1fr)}
 }
-@media(max-width:420px){.find input{width:104px}.brand{font-size:19px}}
+@media(max-width:420px){.top nav{gap:0;justify-content:space-between;font-size:15px}.find input{width:104px}.brand{font-size:19px}}
